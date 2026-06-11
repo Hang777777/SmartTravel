@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商家中心｜智游拉萨</title>
+  <link rel="stylesheet" href="./pc-styles.css">
+</head>
+<body data-page="merchant">
+  <header class="topbar">
+    <a class="brand" href="./pc.html" aria-label="智游拉萨首页"><img src="./LOGO.png" alt="智游拉萨LOGO"><span><strong>智游拉萨</strong><small>智慧旅游 贴心服务</small></span></a>
+    <nav class="nav-tabs" aria-label="主导航">
+      <a href="./pc.html">首页</a><a href="./guide.html">智能攻略</a><a href="./service.html">便民服务</a><a href="./resource.html">特色资源</a><a class="active" href="./merchant.html">商家中心</a>
+    </nav>
+    <form class="search" id="siteSearch"><input id="searchInput" type="search" placeholder="搜索景点/服务/攻略"><button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+    <button class="bell" aria-label="通知"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+    <div class="corner-knot" aria-hidden="true"></div>
+  </header>
+
+  <main class="subpage">
+    <section class="sub-hero merchant-hero-page">
+      <div><span>商家中心</span><h1>本地文旅商家数字化展示与运营入口</h1><p>民宿、藏餐、文创和旅游服务商家可以集中展示品牌、评分、距离、预约与活动信息。</p></div>
+      <div class="hero-stats"><b>128</b><small>今日咨询</small><b>4.8</b><small>平均评分</small></div>
+    </section>
+
+    <section class="merchant-page-grid">
+      <article class="panel merchant-panel page-merchant" id="merchant">
+        <div class="panel-title line-title"><span class="title-icon red-dot">✺</span><h2>优选商家</h2><button id="merchantApply">申请入驻 ›</button></div>
+        <div class="merchant-tabs"><span class="active">精选推荐</span><span>酒店住宿</span><span>特色餐饮</span><span>文创特产</span><span>旅游服务</span></div>
+        <div class="merchant-list" id="merchantList"></div>
+      </article>
+      <aside class="panel ops-panel">
+        <div class="panel-title"><span class="title-icon blue-dot">数</span><div><h2>经营看板</h2><p>前端模拟今日运营数据。</p></div></div>
+        <div class="ops-grid">
+          <div><b>36</b><span>预约订单</span></div>
+          <div><b>92%</b><span>回复率</span></div>
+          <div><b>18</b><span>活动曝光</span></div>
+          <div><b>4.8</b><span>平均评分</span></div>
+        </div>
+        <button class="primary-btn">发布活动</button>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-left"><span>政府监管</span><span>安全可靠</span><span>智慧服务</span><span>贴心便捷</span></div><div class="footer-center" aria-hidden="true">☸</div><div class="footer-right"><span>隐私政策</span><span>联系我们</span></div></footer>
+  <div class="modal-shell" id="modalShell" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="关闭">×</button><h3 id="modalTitle">详情</h3><div id="modalBody"></div></div></div>
+  <script src="./pc-app.js"></script>
+</body>
+</html>
+

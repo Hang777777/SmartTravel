@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智游拉萨｜PC端官网</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./pc-styles.css">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <a class="brand" href="./pc.html" aria-label="智游拉萨首页">
+      <img src="./LOGO.png" alt="智游拉萨LOGO">
+      <span>
+        <strong>智游拉萨</strong>
+        <small>智慧旅游 贴心服务</small>
+      </span>
+    </a>
+
+    <nav class="nav-tabs" aria-label="主导航">
+      <a class="active" href="./pc.html">首页</a>
+      <a href="./guide.html">智能攻略</a>
+      <a href="./service.html">便民服务</a>
+      <a href="./resource.html">特色资源</a>
+      <a href="./merchant.html">商家中心</a>
+    </nav>
+
+    <form class="search" id="siteSearch">
+      <input id="searchInput" type="search" placeholder="搜索景点/服务/攻略">
+      <button type="submit" aria-label="搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+
+    <button class="bell" aria-label="通知">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+    </button>
+    <div class="corner-knot" aria-hidden="true"></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>智游拉萨</h1>
+        <p>智慧旅游服务平台</p>
+        <em>ལྷ་སའི་རིག་གནས་དང་ཡུལ་སྐོར་ཞབས་ཞུ།</em>
+      </div>
+    </section>
+
+    <section class="quick-row" aria-label="快捷入口">
+      <button data-href="./service.html#translate-page">
+        <span class="quick-icon red">藏</span>
+        <b>藏语翻译</b>
+        <small>多语种互译，沟通无障碍</small>
+        <i>›</i>
+      </button>
+      <button data-href="./service.html#crowd-page">
+        <span class="quick-icon blue">👥</span>
+        <b>客流查询</b>
+        <small>景区客流实时查询</small>
+        <i>›</i>
+      </button>
+      <button data-href="./service.html#service-map">
+        <span class="quick-icon teal">O₂</span>
+        <b>氧吧地图</b>
+        <small>高原含氧量地图</small>
+        <i>›</i>
+      </button>
+      <button data-href="./service.html#custom-page">
+        <span class="quick-icon orange">🔔</span>
+        <b>民俗提醒</b>
+        <small>尊重习俗，文明旅游</small>
+        <i>›</i>
+      </button>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel planner-panel home-guide-card" id="planner" data-href="./guide.html">
+        <div class="panel-title">
+          <span class="title-icon red-dot">⌘</span>
+          <div>
+            <h2>智能行程规划</h2>
+            <p>AI行程规划，定制您的专属拉萨之旅</p>
+          </div>
+        </div>
+        <div class="planner-body">
+          <div class="home-guide-copy">
+            <b>进入智能攻略定制</b>
+            <p>选择出发地、游玩天数和兴趣偏好，由本地小模型生成拉萨行程建议。</p>
+            <span>立即体验 →</span>
+          </div>
+          <div class="route-visual" id="planOutput" aria-label="推荐路线图">
+            <div class="mountain-bg"></div>
+            <span class="place p1">布达拉宫</span>
+            <span class="place p2">大昭寺</span>
+            <span class="place p3">八廓街</span>
+            <span class="place p4">罗布林卡</span>
+            <span class="place p5">哲蚌寺</span>
+            <svg viewBox="0 0 420 260" aria-hidden="true">
+              <path d="M210 26 C162 62 156 92 213 112 S314 136 284 178 170 188 139 232" />
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel map-panel" id="service-map">
+        <div class="panel-title line-title">
+          <span class="title-icon blue-dot">✺</span>
+          <h2>实时服务地图</h2>
+          <button id="showAllMap">查看全部</button>
+        </div>
+        <div class="map-tabs" id="mapFilters">
+          <button class="active" data-type="all">景区</button>
+          <button data-type="wc">卫生间</button>
+          <button data-type="parking">停车场</button>
+          <button data-type="charge">充电桩</button>
+          <button data-type="medical">医疗站</button>
+        </div>
+        <div class="city-map" id="cityMap"></div>
+        <p class="map-detail" id="mapDetail">点击地图点位查看服务详情。</p>
+      </article>
+
+      <article class="panel crowd-panel" id="crowd">
+        <div class="panel-title line-title">
+          <span class="title-icon red-dot">✹</span>
+          <h2>热门景区客流</h2>
+          <button data-open-more="spots">更多</button>
+        </div>
+        <div class="crowd-list" id="crowdList"></div>
+        <small>数据每5分钟更新</small>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel route-panel" id="routes">
+        <div class="panel-title line-title">
+          <span class="title-icon red-dot">✥</span>
+          <h2>跨域文化线路</h2>
+          <button data-open-more="routes">查看更多线路 ›</button>
+        </div>
+        <div class="route-grid" id="routeGrid"></div>
+        <div class="route-arrows" aria-hidden="true"><span>‹</span><span>›</span></div>
+      </article>
+
+      <article class="panel merchant-panel" id="merchant">
+        <div class="panel-title line-title">
+          <span class="title-icon red-dot">✺</span>
+          <h2>商家中心</h2>
+          <button id="merchantApply">更多商家 ›</button>
+        </div>
+        <div class="merchant-tabs">
+          <span class="active">精选推荐</span>
+          <span>酒店住宿</span>
+          <span>特色餐饮</span>
+          <span>文创特产</span>
+          <span>旅游服务</span>
+        </div>
+        <div class="merchant-list" id="merchantList"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span>政府监管</span>
+      <span>安全可靠</span>
+      <span>智慧服务</span>
+      <span>贴心便捷</span>
+      <span>文明旅游</span>
+      <span>你我同行</span>
+    </div>
+    <div class="footer-center" aria-hidden="true">☸</div>
+    <div class="footer-right">
+      <span>隐私政策</span>
+      <span>联系我们</span>
+    </div>
+  </footer>
+
+  <div class="modal-shell" id="modalShell" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <h3 id="modalTitle">详情</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./pc-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能攻略｜智游拉萨</title>
+  <link rel="stylesheet" href="./pc-styles.css">
+</head>
+<body data-page="guide">
+  <header class="topbar">
+    <a class="brand" href="./pc.html" aria-label="智游拉萨首页"><img src="./LOGO.png" alt="智游拉萨LOGO"><span><strong>智游拉萨</strong><small>智慧旅游 贴心服务</small></span></a>
+    <nav class="nav-tabs" aria-label="主导航">
+      <a href="./pc.html">首页</a><a class="active" href="./guide.html">智能攻略</a><a href="./service.html">便民服务</a><a href="./resource.html">特色资源</a><a href="./merchant.html">商家中心</a>
+    </nav>
+    <form class="search" id="siteSearch"><input id="searchInput" type="search" placeholder="搜索景点/服务/攻略"><button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+    <button class="bell" aria-label="通知"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+    <div class="corner-knot" aria-hidden="true"></div>
+  </header>
+
+  <main class="subpage">
+    <section class="sub-hero guide-hero">
+      <div>
+        <span>智能攻略</span>
+        <h1>为不同游客生成专属拉萨行程</h1>
+        <p>把天数、体力、偏好和高原适应节奏结合起来，让攻略从“景点清单”变成真正可执行的出行方案。</p>
+      </div>
+      <div class="hero-stats"><b>3min</b><small>生成路线</small><b>4类</b><small>攻略专题</small></div>
+    </section>
+
+    <section class="guide-layout">
+      <article class="panel page-planner" id="planner">
+        <div class="panel-title"><span class="title-icon red-dot">⌘</span><div><h2>个性化行程生成</h2><p>本地模拟智能助手，可替换为真实模型接口。</p></div></div>
+        <div class="planner-body">
+          <div class="planner-form">
+            <label><span>出发地</span><select id="startPlace"><option>拉萨市区</option><option>贡嘎机场</option><option>拉萨站</option></select></label>
+            <label><span>游玩天数</span><select id="tripDays"><option>1天</option><option selected>3天</option><option>5天</option><option>7天</option></select></label>
+            <label><span>兴趣偏好</span><select id="tripTheme"><option>文化体验、自然风光</option><option>小众秘境、摄影路线</option><option>亲子轻松、博物馆</option><option>非遗体验、藏餐甜茶</option></select></label>
+            <label><span>本地模型</span><select id="llmModel"><option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen2.5 0.5B</option><option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5 1.5B</option></select></label>
+            <button class="secondary-btn" id="loadTravelModel" type="button">加载小模型</button>
+            <button class="primary-btn" id="generatePlan">AI生成行程 <span>⌘</span></button>
+            <button class="text-link" id="viewPlan">查看推荐行程</button>
+          </div>
+          <div class="route-visual" id="planOutput" aria-label="推荐路线图">
+            <div class="mountain-bg"></div><span class="place p1">布达拉宫</span><span class="place p2">大昭寺</span><span class="place p3">八廓街</span><span class="place p4">罗布林卡</span><span class="place p5">哲蚌寺</span>
+            <svg viewBox="0 0 420 260" aria-hidden="true"><path d="M210 26 C162 62 156 92 213 112 S314 136 284 178 170 188 139 232" /></svg>
+          </div>
+        </div>
+        <div class="llm-console">
+          <div><b id="llmStatus">小模型未加载</b><span>首次加载会下载模型文件，建议使用 Chrome/Edge 且开启 WebGPU。</span></div>
+          <div id="llmOutput" class="itinerary-result">
+            <article class="empty-result">
+              <b>等待生成</b>
+              <span>加载模型后，点击“AI生成行程”会由本地 Qwen 小模型生成拉萨旅行建议；若环境不支持，会自动使用规则生成兜底方案。</span>
+            </article>
+          </div>
+        </div>
+        <div class="ai-chat-panel" aria-label="AI旅行助手对话">
+          <div class="chat-head">
+            <div>
+              <b>和 AI 继续沟通</b>
+              <span>可以追问路线调整、餐饮推荐、高原注意事项或小众玩法。</span>
+            </div>
+            <small id="chatModelState">可直接提问</small>
+          </div>
+          <div class="chat-quick">
+            <button type="button" data-chat-prompt="我第一天到拉萨有点累，帮我把行程改轻松一点">轻松一点</button>
+            <button type="button" data-chat-prompt="帮我在行程里加入藏餐、甜茶馆和文创体验">加入藏餐文创</button>
+            <button type="button" data-chat-prompt="请提醒我去寺庙参观需要注意哪些礼仪">寺庙礼仪</button>
+          </div>
+          <div class="chat-messages" id="aiChatMessages">
+            <article class="chat-bubble bot">
+              <span>AI助手</span>
+              <p>你好，我可以继续帮你细化拉萨行程。比如输入“7天路线太满了，帮我减少赶路”，我会按你的偏好调整。</p>
+            </article>
+          </div>
+          <form class="chat-input" id="aiChatForm">
+            <input id="aiChatInput" type="text" autocomplete="off" placeholder="输入你想问 AI 的问题，例如：第二天想加纳木错怎么安排？">
+            <button type="submit">发送</button>
+          </form>
+        </div>
+      </article>
+
+      <aside class="panel topic-panel">
+        <div class="panel-title"><span class="title-icon blue-dot">✺</span><div><h2>攻略精准推送</h2><p>按场景分发最新玩法与高原贴士。</p></div></div>
+        <div class="topic-list">
+          <article><b>实时攻略</b><span>预约紧张时的替代线路</span></article>
+          <article><b>小众玩法</b><span>夺底沟、娘热沟半日慢游</span></article>
+          <article><b>高原贴士</b><span>初到拉萨24小时适应建议</span></article>
+          <article><b>季节专题</b><span>冬游拉萨阳光寺院路线</span></article>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-left"><span>政府监管</span><span>安全可靠</span><span>智慧服务</span><span>贴心便捷</span></div><div class="footer-center" aria-hidden="true">☸</div><div class="footer-right"><span>隐私政策</span><span>联系我们</span></div></footer>
+  <div class="modal-shell" id="modalShell" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="关闭">×</button><h3 id="modalTitle">详情</h3><div id="modalBody"></div></div></div>
+  <script src="./pc-app.js"></script>
+  <script src="./guide-ai.js"></script>
+</body>
+</html>
+

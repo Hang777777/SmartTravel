@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>特色资源｜智游拉萨</title>
+  <link rel="stylesheet" href="./pc-styles.css">
+</head>
+<body data-page="resource">
+  <header class="topbar">
+    <a class="brand" href="./pc.html" aria-label="智游拉萨首页"><img src="./LOGO.png" alt="智游拉萨LOGO"><span><strong>智游拉萨</strong><small>智慧旅游 贴心服务</small></span></a>
+    <nav class="nav-tabs" aria-label="主导航">
+      <a href="./pc.html">首页</a><a href="./guide.html">智能攻略</a><a href="./service.html">便民服务</a><a class="active" href="./resource.html">特色资源</a><a href="./merchant.html">商家中心</a>
+    </nav>
+    <form class="search" id="siteSearch"><input id="searchInput" type="search" placeholder="搜索景点/服务/攻略"><button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+    <button class="bell" aria-label="通知"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+    <div class="corner-knot" aria-hidden="true"></div>
+  </header>
+
+  <main class="subpage">
+    <section class="sub-hero resource-hero">
+      <div><span>特色资源</span><h1>小众目的地、跨区域线路与藏棋休闲</h1><p>把拉萨周边文化、生态和非遗资源串联起来，形成差异化的深度文旅内容。</p></div>
+      <div class="hero-stats"><b>3线</b><small>跨区域路线</small><b>4处</b><small>小众目的地</small></div>
+    </section>
+
+    <section class="resource-page-grid">
+      <article class="panel route-panel page-route" id="routes">
+        <div class="panel-title line-title"><span class="title-icon red-dot">✥</span><h2>跨域文化线路</h2><button data-open-more="routes">查看更多线路 ›</button></div>
+        <div class="route-grid" id="routeGrid"></div>
+      </article>
+      <article class="panel hidden-panel">
+        <div class="panel-title"><span class="title-icon blue-dot">景</span><div><h2>小众景点挖掘</h2><p>适合慢游、摄影和亲子体验的拉萨周边资源。</p></div></div>
+        <div class="hidden-grid">
+          <article><img src="./pc-route-2.jpg" alt=""><b>夺底沟</b><span>春夏秋 · 北郊轻徒步</span></article>
+          <article><img src="./pc-route-3.jpg" alt=""><b>娘热民俗村</b><span>全年 · 民俗农耕体验</span></article>
+          <article><img src="./pc-route-1.jpg" alt=""><b>冲赛康</b><span>上午 · 老城历史院落</span></article>
+        </div>
+      </article>
+      <article class="panel chess-panel play-chess-panel" id="tibetan-chess">
+        <div class="panel-title"><span class="title-icon red-dot">棋</span><div><h2>藏棋对弈 · 国王和大臣</h2><p>参考本地 Java 小游戏规则移植：黑方国王跳吃，白方大臣围困。</p></div></div>
+        <div class="chess-game">
+          <div class="chess-board-wrap">
+            <svg class="chess-lines" viewBox="0 0 360 640" aria-hidden="true">
+              <path d="M40 40H320M90 110H270M40 180H320M40 250H320M40 320H320M40 390H320M40 460H320M110 530H250M40 600H320" />
+              <path d="M180 40V600M40 180V460M110 180V460M250 180V460M320 180V460" />
+              <path d="M40 40L320 320M320 40L40 320M40 600L320 320M40 320L320 600M40 460L320 180M40 180L320 460" />
+            </svg>
+            <div class="chess-board" id="chessBoard" aria-label="藏棋棋盘"></div>
+          </div>
+          <div class="chess-side">
+            <div class="chess-status" id="chessStatus">黑方国王先行。选择棋子后点击空点移动。</div>
+            <div class="chess-score">
+              <div><b id="blackCount">2</b><span>国王</span></div>
+              <div><b id="whiteCount">8/8</b><span>大臣/已下</span></div>
+              <div><b id="eatCount">0</b><span>已吃</span></div>
+            </div>
+            <div class="chess-actions">
+              <button class="primary-btn" id="chessPvp">人人对战</button>
+              <button class="secondary-btn" id="chessAi">人机对战</button>
+              <button class="secondary-btn" id="chessUndo">悔棋</button>
+              <button class="secondary-btn" id="chessReset">重开</button>
+            </div>
+            <div class="rule-card">
+              <b>规则摘要</b>
+              <p>黑方为2枚国王，白方为8枚大臣。国王可沿连线走一格，也可隔一枚大臣跳吃；吃满8枚国王胜。若两枚国王都无合法移动，大臣胜。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-left"><span>政府监管</span><span>安全可靠</span><span>智慧服务</span><span>贴心便捷</span></div><div class="footer-center" aria-hidden="true">☸</div><div class="footer-right"><span>隐私政策</span><span>联系我们</span></div></footer>
+  <div class="modal-shell" id="modalShell" aria-hidden="true"><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="关闭">×</button><h3 id="modalTitle">详情</h3><div id="modalBody"></div></div></div>
+  <script src="./pc-app.js"></script>
+</body>
+</html>
+
